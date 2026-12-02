@@ -74,6 +74,9 @@ function tmt_enqueue() {
 	if ( 'Roboto' !== $font ) {
 		$families[] = str_replace( ' ', '+', $font ) . ':wght@400;500;600;700;800';
 	}
+	if ( 'Inter' !== $font ) {
+		$families[] = 'Inter:wght@400;500;600;700'; // Thẻ sản phẩm + trang chi tiết theo mẫu Figma (app QĐ-114/115) luôn dùng Inter.
+	}
 	wp_enqueue_style( 'tmt-fonts', 'https://fonts.googleapis.com/css2?family=' . implode( '&family=', $families ) . '&display=swap&subset=vietnamese', array(), null );
 	wp_enqueue_style( 'tmt-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons+Round', array(), null );
 	wp_enqueue_style( 'tmt-bootstrap', TMT_SHOP_URI . '/assets/vendor/bootstrap/bootstrap.min.css', array(), '5.3.3' );

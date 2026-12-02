@@ -185,3 +185,25 @@
 		});
 	});
 })();
+
+/* Thẻ sản phẩm: danh sách "Chọn loại" là popover gốc của trình duyệt (thoát khỏi khung trượt bị cắt), đặt ngay trên hàng nút
+ * (port app product-card, QĐ-115). Không có JS thì link "Chọn loại" vẫn mở trang sản phẩm. */
+(function () {
+	'use strict';
+	document.addEventListener('beforetoggle', (e) => {
+		const panel = e.target;
+		if (!(panel instanceof HTMLElement) || !panel.classList.contains('sf-pcard-options') || e.newState !== 'open') return;
+		const button = document.querySelector('[popovertarget="' + panel.id + '"]');
+		if (!button) return;
+		const bounds = button.closest('.sf-pcard-split').getBoundingClientRect();
+		const trigger = button.getBoundingClientRect();
+		const width = Math.min(320, Math.max(200, bounds.width), window.innerWidth - 24);
+		panel.style.width = width + 'px';
+		panel.style.left = Math.max(12, Math.min(bounds.left, window.innerWidth - width - 12)) + 'px';
+		panel.style.bottom = Math.max(12, window.innerHeight - trigger.top + 8) + 'px';
+		panel.style.maxHeight = Math.max(80, trigger.top - 24) + 'px';
+	}, true);
+	const close = () => document.querySelectorAll('.sf-pcard-options:popover-open').forEach((p) => p.hidePopover());
+	window.addEventListener('resize', close, { passive: true });
+	document.addEventListener('scroll', (e) => { if (!(e.target.closest && e.target.closest('.sf-pcard-options'))) close(); }, { capture: true, passive: true });
+})();

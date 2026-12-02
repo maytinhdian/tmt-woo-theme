@@ -21,12 +21,13 @@ $tmt_pcb_note = trim( (string) get_option( 'tmt_pcb_note', 'Miễn phí ráp má
 	<div class="pcb-cols">
 		<div class="pcb-box">
 			<div class="pcb-head">
-				<div class="pcb-presets-row">
-					<span class="pcb-presets-lbl">Cấu hình mẫu:</span>
-					<div id="pcb-presets" class="pcb-presets"></div>
-					<button type="button" class="pcb-chip" data-reset>Làm lại từ đầu</button>
+				<?php /* Port app QĐ-087: "Cấu hình mẫu" một dòng riêng, mẫu 3 ô đều trên điện thoại, "↺ Làm lại" cạnh công tắc. */ ?>
+				<p class="pcb-presets-lbl">Cấu hình mẫu</p>
+				<div id="pcb-presets" class="pcb-presets"></div>
+				<div class="pcb-filter-row">
+					<label class="pcb-switch"><input type="checkbox" id="pcb-only" checked><span aria-hidden="true"></span>Chỉ hiện món lắp được</label>
+					<button type="button" class="pcb-reset" data-reset><i class="material-icons-round" aria-hidden="true">restart_alt</i>Làm lại</button>
 				</div>
-				<label class="pcb-switch"><input type="checkbox" id="pcb-only" checked><span aria-hidden="true"></span>Chỉ hiện linh kiện lắp được với cấu hình đang chọn</label>
 			</div>
 			<div id="pcb-slots"></div>
 		</div>

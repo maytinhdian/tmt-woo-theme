@@ -6,8 +6,11 @@
 .pcb-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .pcb-box { background: #fff; border: 1px solid var(--pcb-line); border-radius: 1rem; box-shadow: 0 4px 18px rgba(30, 58, 120, .05); overflow: hidden; }
 .pcb-head { padding: 1rem 1.1rem; display: grid; gap: .8rem; }
-.pcb-presets-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.pcb-presets-lbl { font-weight: 700; font-size: .875rem; margin-right: .2rem; }
+.pcb-presets-lbl { font-weight: 700; font-size: .875rem; margin: 0 0 -.3rem; }
+.pcb-filter-row { display: flex; align-items: center; gap: 1rem; }
+.pcb-filter-row .pcb-switch { flex: 1; min-width: 0; }
+.pcb-reset { border: 0; background: none; color: var(--pcb-blue); font: inherit; font-size: .8125rem; font-weight: 600; display: inline-flex; align-items: center; gap: .2rem; padding: .25rem 0; white-space: nowrap; cursor: pointer; }
+.pcb-reset .material-icons-round { font-size: 1.1rem; }
 .pcb-presets { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pcb-chip-w { display: inline-flex; align-items: center; }
 .pcb-chip { border: 1px solid #d2d6da; background: #fff; color: var(--pcb-text); border-radius: 2rem; padding: .3rem .85rem; font-size: .8125rem; cursor: pointer; transition: background .15s, transform .15s; font-family: inherit; }
@@ -113,6 +116,12 @@ a.pcb-name:hover { color: var(--pcb-blue); }
 	.pcb-bar .sf-btn { padding: .6rem 1rem; white-space: nowrap; }
 }
 @media (max-width: 575px) {
+	/* Mẫu 3 ô đều nhau (app QĐ-087). */
+	.pcb-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.pcb-presets .pcb-chip-w { min-width: 0; }
+	.pcb-presets .pcb-chip, .pcb-presets .pcb-chip-w .pcb-chip:only-child { width: 100%; border-radius: 6px; padding: .45rem .25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.pcb-presets .pcb-chip-w .pcb-chip:not(:only-child) { border-radius: 6px 0 0 6px; }
+	.pcb-presets .pcb-chip-x { border-radius: 0 6px 6px 0; padding: .45rem .4rem; }
 	.pcb-slot { flex-wrap: wrap; padding: .8rem; }
 	/* Giá không co lại dưới nút Đổi; thiếu chỗ thì xuống dòng thay vì đè (theo app, 21/11/2026). */
 	.pcb-slot > .pcb-right { width: 100%; justify-content: flex-end; flex-wrap: wrap; row-gap: .4rem; padding-left: 0; }

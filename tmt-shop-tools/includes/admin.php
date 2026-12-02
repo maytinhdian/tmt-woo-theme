@@ -19,8 +19,9 @@ add_action(
 	'admin_enqueue_scripts',
 	function ( $hook ) {
 		if ( false !== strpos( (string) $hook, 'tmt-len-cau-hinh' ) ) {
-			wp_enqueue_script( 'wc-enhanced-select' );
-			wp_enqueue_style( 'woocommerce_admin_styles' );
+			wp_enqueue_style( 'tmt-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons+Round', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceVersion
+			wp_enqueue_style( 'tmt-pcb-admin', TMT_TOOLS_URL . 'assets/pcb-admin.css', array(), TMT_TOOLS_VERSION );
+			wp_enqueue_script( 'tmt-pcb-admin', TMT_TOOLS_URL . 'assets/pcb-admin.js', array(), TMT_TOOLS_VERSION, true );
 		}
 	}
 );
@@ -149,7 +150,7 @@ function tmt_pcb_admin_page() {
 	$page    = tmt_pcb_url();
 	$theme_zalo = function_exists( 'tmt_opt' ) ? (string) tmt_opt( 'contact.zalo' ) : '';
 	?>
-	<div class="wrap">
+	<div class="wrap tmt-pcb-wrap">
 		<h1>Lên cấu hình máy tính</h1>
 		<?php if ( 'saved' === $msg ) : ?>
 			<div class="notice notice-success is-dismissible"><p>Đã lưu.</p></div>
@@ -173,21 +174,38 @@ function tmt_pcb_admin_page() {
 
 			<h2>1. Danh mục của từng linh kiện</h2>
 			<p>Sản phẩm thuộc danh mục (và danh mục con) đã chọn sẽ hiện trong khe đó. <?php echo $saved ? '' : '<b>Chưa lưu lần nào: đang tự đoán theo tên danh mục, kiểm tra rồi bấm Lưu.</b>'; ?></p>
-			<table class="form-table" role="presentation">
+			<?php
+			// Lưới thẻ (port app QĐ-087 kiểu B + bảng tích B1): mỗi khe một thẻ, chip danh mục đang chọn, "+ Thêm nhóm" mở bảng tích
+			// (máy tính = khung nổi, điện thoại = bảng trượt từ đáy) có ô tìm, cây danh mục tích được (cha 3 trạng thái), "đang dùng ở ...".
+			$tmt_tree = array();
+			foreach ( $terms as $t ) {
+				$tmt_tree[] = array( 'id' => (int) $t->term_id, 'parent' => (int) $t->parent, 'name' => $t->name, 'path' => $names[ $t->term_id ] );
+			}
+			$tmt_slot_names = array();
+			foreach ( $slots as $slot => $s ) {
+				$tmt_slot_names[ $slot ] = $s['label'];
+			}
+			?>
+			<script type="application/json" id="tmt-pcb-cats"><?php echo wp_json_encode( array( 'cats' => $tmt_tree, 'slots' => $tmt_slot_names ) ); ?></script>
+			<div class="slot-grid">
 				<?php foreach ( $slots as $slot => $s ) : ?>
-					<tr>
-						<th scope="row"><label for="tmt-slot-<?php echo esc_attr( $slot ); ?>"><?php echo esc_html( $s['label'] ); ?><?php echo $s['required'] ? ' <span style="color:#d63638">*</span>' : ''; ?></label></th>
-						<td>
-							<select id="tmt-slot-<?php echo esc_attr( $slot ); ?>" name="slot[<?php echo esc_attr( $slot ); ?>][]" multiple class="wc-enhanced-select" style="min-width: 360px" data-placeholder="Chọn danh mục">
-								<?php foreach ( $names as $id => $label ) : ?>
-									<option value="<?php echo (int) $id; ?>" <?php selected( in_array( (int) $id, $chosen[ $slot ], true ) ); ?>><?php echo esc_html( $label ); ?></option>
-								<?php endforeach; ?>
-							</select>
-							<span class="description" style="margin-left:.5rem"><?php echo (int) ( isset( $per[ $slot ] ) ? $per[ $slot ] : 0 ); ?> sản phẩm</span>
-						</td>
-					</tr>
+					<div class="slot-card" data-slot="<?php echo esc_attr( $slot ); ?>">
+						<div class="slot-card-head">
+							<i class="material-icons-round" aria-hidden="true"><?php echo esc_html( $s['icon'] ? $s['icon'] : 'extension' ); ?></i>
+							<span><?php echo esc_html( $s['label'] ); ?><?php echo $s['required'] ? ' <em title="Bắt buộc">*</em>' : ''; ?></span>
+							<small><?php echo (int) ( isset( $per[ $slot ] ) ? $per[ $slot ] : 0 ); ?> SP</small>
+						</div>
+						<div class="slot-chips">
+							<?php foreach ( $chosen[ $slot ] as $id ) : ?>
+								<?php if ( isset( $names[ $id ] ) ) : ?>
+									<span class="slot-chip" data-id="<?php echo (int) $id; ?>" title="<?php echo esc_attr( $names[ $id ] ); ?>"><span><?php echo esc_html( get_term( $id )->name ); ?></span><button type="button" class="slot-chip-x" aria-label="<?php echo esc_attr( 'Bỏ ' . $names[ $id ] ); ?>">×</button><input type="hidden" name="slot[<?php echo esc_attr( $slot ); ?>][]" value="<?php echo (int) $id; ?>"></span>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</div>
+						<button type="button" class="slot-add" aria-haspopup="dialog"><i class="material-icons-round" aria-hidden="true">add</i>Thêm nhóm</button>
+					</div>
 				<?php endforeach; ?>
-			</table>
+			</div>
 
 			<h2>2. Phụ kiện thêm</h2>
 			<p>Thêm khe cho phụ kiện tiệm bán kèm (tai nghe, loa, webcam, card WiFi, Windows...). Khe phụ kiện không bắt buộc, không có luật lắp ráp, hiện cuối danh sách dưới tiêu đề "Phụ kiện".
@@ -231,7 +249,7 @@ function tmt_pcb_admin_page() {
 						<p class="description">Để trống thì dùng số Zalo trong Tùy biến của theme.</p></td>
 				</tr>
 			</table>
-			<?php submit_button( 'Lưu' ); ?>
+			<div class="slot-save"><?php submit_button( 'Lưu', 'primary', 'submit', false ); ?></div>
 
 			<h2>4. Thông số dùng để kiểm tra lắp ráp</h2>
 			<p>Web đọc thông số từ <b>thuộc tính chung</b> của WooCommerce (Sản phẩm → Thuộc tính). Thiếu thông số thì web không đoán, chỉ nhắc khách hỏi tiệm.

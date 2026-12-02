@@ -142,7 +142,7 @@
 
 	function renderPresets() {
 		$('pcb-presets').innerHTML = D.presets.length
-			? D.presets.map(p => '<span class="pcb-chip-w"><button type="button" class="pcb-chip" data-preset="' + p.id + '">' + esc(p.name) + '</button>'
+			? D.presets.map(p => '<span class="pcb-chip-w"><button type="button" class="pcb-chip" title="' + esc(p.name) + '" data-preset="' + p.id + '">' + esc(p.name) + '</button>'
 				+ (D.manage ? '<button type="button" class="pcb-chip-x" data-preset-del="' + p.id + '" aria-label="Xóa mẫu ' + esc(p.name) + '">×</button>' : '') + '</span>').join('')
 			: '<span class="pcb-none">Chưa có</span>';
 	}

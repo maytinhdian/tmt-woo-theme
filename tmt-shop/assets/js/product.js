@@ -17,7 +17,7 @@
 		const thumbsEl = root.querySelector('[data-gallery-thumbs]');
 		const counter = root.querySelector('[data-gallery-counter]');
 		const count = main.querySelectorAll('.swiper-slide').length;
-		const thumbs = thumbsEl ? new Swiper(thumbsEl, { slidesPerView: 5, spaceBetween: 8, watchSlidesProgress: true, breakpoints: { 576: { slidesPerView: 6 } } }) : null;
+		const thumbs = thumbsEl ? new Swiper(thumbsEl, { slidesPerView: 'auto', spaceBetween: 14, watchSlidesProgress: true }) : null;
 		const swiper = new Swiper(main, {
 			loop: count > 1,
 			speed: 450,
@@ -32,6 +32,8 @@
 			on: { slideChange(s) { if (counter) counter.textContent = `${s.realIndex + 1} / ${count}`; } },
 		});
 		const toggleFull = (on) => {
+			// Nhấp đúp để mở thì Swiper cũng phóng ảnh theo khung nhỏ: trả về 1x rồi mới đổi khung, kẻo ảnh lệch/méo.
+			if (swiper.zoom && swiper.zoom.out) swiper.zoom.out();
 			root.classList.toggle('is-full', on);
 			document.documentElement.style.overflow = on ? 'hidden' : '';
 			swiper.update();
@@ -82,6 +84,16 @@
 		};
 		input.before(mk(-1, 'Bớt 1', '−'));
 		input.after(mk(1, 'Thêm 1', '+'));
+		// Mẫu Figma: "Số lượng" [− 1 +] gợi ý hỏi tiệm, trên một hàng.
+		const row = document.createElement('div');
+		row.className = 'sf-quantity-row';
+		const lb = document.createElement('label');
+		lb.textContent = 'Số lượng';
+		if (input.id) lb.htmlFor = input.id;
+		box.before(row);
+		row.append(lb, box);
+		const hint = box.closest('.sf-buy-wrap')?.dataset.buyHint;
+		if (hint) { const h = document.createElement('span'); h.className = 'sf-buy-hint'; h.textContent = hint; row.append(h); }
 	};
 	document.querySelectorAll('.sf-buy-wrap .quantity').forEach(qty);
 
@@ -145,16 +157,78 @@
 		});
 	});
 
-	/* Thanh mục lục: tô mục đang xem. */
-	const tabs = [...document.querySelectorAll('.sf-tabs a')];
-	if (tabs.length && 'IntersectionObserver' in window) {
-		const io = new IntersectionObserver((entries) => {
-			entries.forEach((en) => {
-				if (en.isIntersecting) tabs.forEach((a) => a.classList.toggle('on', a.hash === '#' + en.target.id));
+	/* Tab theo mẫu Figma (port app): mở một mục, các mục khác ẩn; không JS thì đọc hết. */
+	(() => {
+		const root = document.querySelector('[data-product-details]');
+		const nav = root && root.querySelector('.sf-tabs');
+		if (!nav) return;
+		const tabs = [...nav.querySelectorAll('a')];
+		const panels = [...root.querySelectorAll(':scope > [data-detail-panel]')];
+		nav.setAttribute('role', 'tablist');
+		const select = (tab) => {
+			const id = tab.hash.slice(1);
+			tabs.forEach((a) => {
+				const on = a === tab;
+				a.classList.toggle('on', on);
+				a.setAttribute('role', 'tab');
+				a.setAttribute('aria-selected', String(on));
+				a.setAttribute('aria-controls', 'panel-' + a.hash.slice(1));
+				a.tabIndex = on ? 0 : -1;
 			});
-		}, { rootMargin: '-40% 0px -55% 0px' });
-		tabs.forEach((a) => { const t = document.querySelector(a.hash); t && io.observe(t); });
-	}
+			panels.forEach((panel) => {
+				const name = panel.dataset.detailPanel;
+				if (!tabs.some((a) => a.hash === '#' + name)) return;
+				panel.id = 'panel-' + name;
+				panel.setAttribute('role', 'tabpanel');
+				panel.setAttribute('aria-labelledby', 'tab-' + name);
+				panel.hidden = name !== id;
+			});
+			// Swiper trong mục vừa mở cần đo lại sau khi được hiện.
+			window.dispatchEvent(new Event('resize'));
+		};
+		tabs.forEach((a, i) => {
+			a.addEventListener('click', (e) => {
+				e.preventDefault();
+				select(a);
+				history.replaceState(null, '', a.hash);
+			});
+			a.addEventListener('keydown', (e) => {
+				let next;
+				if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+				else if (e.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length;
+				else if (e.key === 'Home') next = 0;
+				else if (e.key === 'End') next = tabs.length - 1;
+				else return;
+				e.preventDefault();
+				tabs[next].focus();
+				tabs[next].click();
+			});
+		});
+		const open = (hash) => { const t = tabs.find((a) => a.hash === hash); if (t) { select(t); return t; } return null; };
+		root.querySelectorAll('[data-detail-link]').forEach((link) => link.addEventListener('click', (e) => {
+			if (!open(link.hash)) return;
+			e.preventDefault();
+			nav.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+		}));
+		// Link từ chỗ khác (vd. #danh-gia, #comment-12): mở mục chứa nó.
+		const fromHash = () => {
+			if (open(location.hash)) return;
+			const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			const panel = el && el.closest('[data-detail-panel]');
+			if (panel) { open('#' + panel.dataset.detailPanel); el.scrollIntoView(); }
+		};
+		select(tabs[0]);
+		fromHash();
+		window.addEventListener('hashchange', fromHash);
+		const header = document.querySelector('.sf-header');
+		const place = () => {
+			const h = header && getComputedStyle(header).position === 'sticky' ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 0;
+			nav.style.top = h + 'px';
+			nav.style.scrollMarginTop = h + 'px';
+		};
+		place();
+		window.addEventListener('resize', place);
+	})();
 })(jQuery);
 
 /* Banner khuyến mãi: đếm ngược tới giờ kết thúc (hết giờ thì ẩn), chép mã giảm giá. */

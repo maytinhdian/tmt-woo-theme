@@ -14,6 +14,8 @@ function tmt_req_types() {
 		'bao-gia'  => array( 'YC', 'Báo giá sản phẩm' ),
 		'khao-sat' => array( 'KS', 'Khảo sát giải pháp' ),
 		'dung-thu' => array( 'DT', 'Dùng thử phần mềm' ),
+		'sua-may'  => array( 'SM', 'Sửa máy / tư vấn tận nơi' ),
+		'cau-hinh' => array( 'CH', 'Báo giá cấu hình máy' ),
 	);
 }
 
@@ -184,7 +186,42 @@ function tmt_req_handle() {
 		if ( ! $product || 'publish' !== $product->get_status() ) {
 			$fail( 'gui' );
 		}
+		// Sản phẩm nhiều loại (giỏ hàng tắt vẫn báo giá được): khách chọn loại trong hộp.
+		$variation = isset( $post['variation'] ) ? wc_get_product( absint( $post['variation'] ) ) : null;
+		if ( $variation && $variation->get_parent_id() === $product->get_id() ) {
+			$product = $variation;
+		}
 		$data['item'] = $product->get_name() . ( $product->get_sku() ? ' (' . $product->get_sku() . ')' : '' );
+		if ( '' !== $product->get_price() ) {
+			$data['extra']['Giá trên web'] = html_entity_decode( wp_strip_all_tags( wc_price( $product->get_price() ) ), ENT_QUOTES, 'UTF-8' );
+		}
+	} elseif ( 'cau-hinh' === $type ) {
+		// Lên cấu hình khi tắt giỏ hàng: lưu đủ danh sách món + link mở lại cấu hình.
+		$items = function_exists( 'tmt_pcb_parse_code' ) ? tmt_pcb_parse_code( $text( 'code', 500 ) ) : array();
+		if ( ! $items ) {
+			$fail( 'gui' );
+		}
+		$result = tmt_pcb_evaluate( $items );
+		$lines  = array();
+		foreach ( tmt_pcb_build( $items ) as $i ) {
+			$lines[] = $i['part']['name'] . ( $i['qty'] > 1 ? ' × ' . $i['qty'] : '' ) . ( null !== $i['part']['price'] ? ' · ' . number_format( $i['part']['price'] * $i['qty'], 0, ',', '.' ) . ' ₫' : ' · chưa có giá' );
+		}
+		$data['ref']  = 0;
+		$data['item'] = 'Cấu hình ' . $result['count'] . ' món · ' . number_format( (int) $result['total'], 0, ',', '.' ) . ' ₫';
+		$data['extra']['Linh kiện'] = implode( '; ', $lines );
+		$data['extra']['Mở lại']    = tmt_pcb_url() . '#' . $text( 'code', 500 );
+		if ( $result['blocks'] ) {
+			$data['extra']['Lỗi lắp ráp'] = implode( '; ', $result['blocks'] );
+		}
+	} elseif ( 'sua-may' === $type ) {
+		$kinds        = function_exists( 'tmt_repair_kinds' ) ? tmt_repair_kinds() : array( 'Sửa máy' );
+		$kind         = $text( 'kind', 100 );
+		$data['ref']  = 0;
+		$data['item'] = in_array( $kind, $kinds, true ) ? $kind : $kinds[0];
+		$address      = $text( 'address', 255 );
+		if ( '' !== $address ) {
+			$data['extra']['Địa chỉ'] = $address;
+		}
 	} else {
 		$page = get_post( $data['ref'] );
 		if ( ! $page || ! in_array( $page->post_type, array( 'tmt_solution', 'tmt_software' ), true ) || 'publish' !== $page->post_status ) {
@@ -215,7 +252,7 @@ add_action( 'admin_post_nopriv_tmt_req', 'tmt_req_handle' );
 /** Mã vừa gửi (?da-gui=), chỉ nhận đúng dạng mã để khỏi in chữ lạ lên trang. */
 function tmt_req_sent() {
 	$n = isset( $_GET['da-gui'] ) ? sanitize_text_field( wp_unslash( $_GET['da-gui'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	return preg_match( '/^(YC|KS|DT)\d{4}-\d{4,}$/', $n ) ? $n : '';
+	return preg_match( '/^(YC|KS|DT|SM|CH)\d{4}-\d{4,}$/', $n ) ? $n : '';
 }
 
 /** Lỗi khi gửi (?yc-loi=) thành câu cho khách. */
@@ -230,8 +267,8 @@ function tmt_req_error() {
 }
 
 /** Các ô ẩn chung của form yêu cầu. Gửi xong quay về trang của sản phẩm / giải pháp $ref. */
-function tmt_req_hidden( $type, $ref, $anchor ) {
-	$back = get_permalink( $ref );
+function tmt_req_hidden( $type, $ref, $anchor, $back = '' ) {
+	$back = $back ? $back : get_permalink( $ref );
 	echo '<input type="hidden" name="action" value="tmt_req">';
 	echo '<input type="hidden" name="type" value="' . esc_attr( $type ) . '">';
 	echo '<input type="hidden" name="ref" value="' . (int) $ref . '">';
@@ -274,6 +311,25 @@ function tmt_req_quote_form( WC_Product $product ) {
 				<?php tmt_req_hidden( 'bao-gia', $product->get_id(), 'bao-gia' ); ?>
 				<label for="q-name">Họ tên</label>
 				<input id="q-name" name="name" required maxlength="100" autocomplete="name" value="<?php echo esc_attr( $user->ID ? $user->display_name : '' ); ?>">
+				<?php
+				// Sản phẩm nhiều loại: chọn loại cần báo giá (trang chi tiết tự chọn theo loại khách đang xem).
+				$tmt_vars = array();
+				if ( $product->is_type( 'variable' ) ) {
+					foreach ( $product->get_children() as $vid ) {
+						$v = wc_get_product( $vid );
+						if ( $v && 'publish' === $v->get_status() ) {
+							$tmt_vars[ $vid ] = wc_get_formatted_variation( $v, true, false, false ) . ( '' !== $v->get_price() ? ' · ' . html_entity_decode( wp_strip_all_tags( wc_price( $v->get_price() ) ), ENT_QUOTES, 'UTF-8' ) : '' );
+						}
+					}
+				}
+				?>
+				<?php if ( $tmt_vars ) : ?>
+					<label for="q-variation">Loại</label>
+					<select id="q-variation" name="variation" data-quote-variation>
+						<option value="">Chưa chọn, tiệm tư vấn giúp</option>
+						<?php foreach ( $tmt_vars as $vid => $label ) : ?><option value="<?php echo (int) $vid; ?>"><?php echo esc_html( $label ); ?></option><?php endforeach; ?>
+					</select>
+				<?php endif; ?>
 				<div class="tmt-quote-row">
 					<div>
 						<label for="q-phone">Số điện thoại / Zalo</label>

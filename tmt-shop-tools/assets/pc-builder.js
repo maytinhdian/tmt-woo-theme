@@ -36,8 +36,9 @@
 	}
 
 	function renderSlots() {
-		let html = '';
+		let html = '', acc = false;
 		for (const [slot, s] of Object.entries(D.slots)) {
+			if (s.extra && !acc) { acc = true; html += '<div class="pcb-group">Phụ kiện</div>'; }
 			const p = pick(slot), q = qty(slot), open = S.open === slot, bad = p && reasons(p).length;
 			html += '<div class="pcb-slot' + (p ? '' : ' empty') + (bad ? ' bad' : '') + (open ? ' open' : '') + '">'
 				+ '<div class="pcb-ico">' + thumb(p, s.icon) + '</div><div class="pcb-main">'
@@ -141,7 +142,7 @@
 
 	function renderPresets() {
 		$('pcb-presets').innerHTML = D.presets.length
-			? D.presets.map(p => '<span class="pcb-chip-w"><button type="button" class="pcb-chip" data-preset="' + p.id + '">' + esc(p.name) + '</button>'
+			? D.presets.map(p => '<span class="pcb-chip-w"><button type="button" class="pcb-chip" title="' + esc(p.name) + '" data-preset="' + p.id + '">' + esc(p.name) + '</button>'
 				+ (D.manage ? '<button type="button" class="pcb-chip-x" data-preset-del="' + p.id + '" aria-label="Xóa mẫu ' + esc(p.name) + '">×</button>' : '') + '</span>').join('')
 			: '<span class="pcb-none">Chưa có</span>';
 	}
@@ -209,6 +210,14 @@
 		} catch (err) {
 			msg.className = 'err'; msg.textContent = err.message;
 		}
+	});
+	// Giỏ hàng tắt: nút mở ô tên + SĐT, mã cấu hình gửi kèm (máy chủ lưu thành Yêu cầu khách mã CH).
+	const qt = document.querySelector('[data-quote-toggle]');
+	if (qt) qt.addEventListener('click', () => {
+		const f = document.querySelector('.pcb-quote-f');
+		f.hidden = false;
+		qt.hidden = true;
+		f.querySelector('input[name="name"]').focus();
 	});
 	$('pcb-cart-form').addEventListener('submit', e => {
 		if (!S.checked || (S.res && S.res.blocks.length)) { e.preventDefault(); return; }

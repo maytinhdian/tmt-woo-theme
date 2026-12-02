@@ -12,7 +12,7 @@
 .tmt-quote-prod { font-weight: 600; color: var(--sf-navy); margin: .6rem 0 .1rem; font-size: .9rem; }
 .tmt-quote-form label { font-size: .8125rem; font-weight: 600; color: #344767; margin: .65rem 0 .25rem; }
 .tmt-quote-form label span { font-weight: 400; color: #7b809a; }
-.tmt-quote-form input, .tmt-quote-form textarea { width: 100%; min-height: 40px; border: 1px solid #cfd6e2; border-radius: .5rem; padding: .4rem .6rem; font: inherit; }
+.tmt-quote-form input, .tmt-quote-form textarea, .tmt-quote-form select { width: 100%; min-height: 40px; border: 1px solid #cfd6e2; border-radius: .5rem; padding: .4rem .6rem; font: inherit; }
 .tmt-quote-row { display: grid; grid-template-columns: 1fr 96px; gap: .6rem; }
 .tmt-quote-row input[type=number] { text-align: center; }
 .tmt-quote-form button[type=submit] { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; height: 48px; width: 100%; }

@@ -5,6 +5,8 @@
  * (thanh bước, miễn phí giao, mã giảm giá, tổng tiền, nút Đặt hàng). Điện thoại: tổng + Đặt hàng dính đáy.
  *
  * Nút số lượng / mã giảm giá thuộc 2 form riêng nằm ngoài form thanh toán (thuộc tính form=), xử lý bởi WooCommerce (update_cart).
+ * checkout.js gửi chúng bằng fetch và chỉ thay các vùng data-sfc-part (giỏ, miễn phí giao + mã, cách nhận hàng), nên ô khách
+ * đang gõ ở mục 2 không mất; vùng mới cho giỏ phải nằm trong một data-sfc-part.
  *
  * @package TMT_Shop
  * @version 9.4.0
@@ -47,7 +49,7 @@ $tmt_ship_ico = array( 'local_pickup' => 'storefront', 'pickup_location' => 'sto
 	<div class="sfc-cols">
 		<div class="sfc-main">
 			<?php /* 1. Giỏ hàng */ ?>
-			<section class="sfc-sec" id="sfc-s1" data-step="1">
+			<section class="sfc-sec" id="sfc-s1" data-step="1" data-sfc-part="items">
 				<div class="sfc-sh"><span class="sfc-no">1</span><h1>Giỏ hàng <span><?php echo (int) $tmt_count; ?> sản phẩm</span></h1>
 					<a href="<?php echo esc_url( tmt_shop_url() ); ?>" class="sfc-lnk"><i class="fa-solid fa-plus" aria-hidden="true"></i>Thêm sản phẩm</a></div>
 				<?php foreach ( $tmt_cart->get_cart() as $tmt_key => $tmt_item ) : ?>
@@ -156,6 +158,7 @@ $tmt_ship_ico = array( 'local_pickup' => 'storefront', 'pickup_location' => 'sto
 						?>
 					</div>
 
+					<div class="sfc-part" data-sfc-part="ship">
 					<?php if ( $tmt_cart->needs_shipping() ) : ?>
 						<p class="sfc-fh">Cách nhận hàng</p>
 						<?php if ( $tmt_rates['rates'] ) : ?>
@@ -177,6 +180,7 @@ $tmt_ship_ico = array( 'local_pickup' => 'storefront', 'pickup_location' => 'sto
 							<p class="sfc-noship"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Tiệm sẽ gọi báo cách giao và phí giao.</p>
 						<?php endif; ?>
 					<?php endif; ?>
+					</div>
 
 					<?php if ( isset( $tmt_fields['billing']['billing_address_1'] ) ) : ?>
 						<div id="sfc-address"<?php echo $tmt_pickup || ! $tmt_cart->needs_shipping() ? ' hidden' : ''; ?>>
@@ -227,6 +231,7 @@ $tmt_ship_ico = array( 'local_pickup' => 'storefront', 'pickup_location' => 'sto
 					<li data-step-dot="3"><a href="#sfc-s3"><span>3</span><b>Thanh toán</b></a></li>
 				</ol>
 
+				<div class="sfc-part" data-sfc-part="side">
 				<?php if ( $tmt_free > 0 && $tmt_cart->needs_shipping() ) : ?>
 					<?php
 					$tmt_have = tmt_cart_amount_for_free_shipping();
@@ -256,6 +261,7 @@ $tmt_ship_ico = array( 'local_pickup' => 'storefront', 'pickup_location' => 'sto
 						</div>
 					</div>
 				<?php endif; ?>
+				</div>
 
 				<?php woocommerce_order_review(); ?>
 				<?php do_action( 'woocommerce_checkout_order_review' ); ?>

@@ -74,6 +74,9 @@ function tmt_enqueue() {
 	if ( 'Roboto' !== $font ) {
 		$families[] = str_replace( ' ', '+', $font ) . ':wght@400;500;600;700;800';
 	}
+	if ( 'Inter' !== $font ) {
+		$families[] = 'Inter:wght@400;500;600;700'; // Thẻ sản phẩm + trang chi tiết theo mẫu Figma (app QĐ-114/115) luôn dùng Inter.
+	}
 	wp_enqueue_style( 'tmt-fonts', 'https://fonts.googleapis.com/css2?family=' . implode( '&family=', $families ) . '&display=swap&subset=vietnamese', array(), null );
 	wp_enqueue_style( 'tmt-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons+Round', array(), null );
 	wp_enqueue_style( 'tmt-bootstrap', TMT_SHOP_URI . '/assets/vendor/bootstrap/bootstrap.min.css', array(), '5.3.3' );
@@ -82,6 +85,15 @@ function tmt_enqueue() {
 	wp_add_inline_style( 'tmt-theme', tmt_inline_css( $font ) );
 
 	wp_enqueue_script( 'tmt-theme', TMT_SHOP_URI . '/assets/js/theme.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	if ( tmt_brand_fx()['js'] ) {
+		wp_enqueue_script( 'tmt-brand-fx', TMT_SHOP_URI . '/assets/js/brand-fx.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+	if ( tmt_opt( 'footer.newsletter' ) && tmt_opt( 'effects.nl_plane' ) && function_exists( 'tmt_nl_action' ) ) {
+		wp_enqueue_script( 'tmt-newsletter', TMT_SHOP_URI . '/assets/js/newsletter.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+	if ( tmt_opt( 'header.show_search' ) && function_exists( 'tmt_suggest_html' ) ) {
+		wp_enqueue_script( 'tmt-search', TMT_SHOP_URI . '/assets/js/search.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 	if ( tmt_effects()['js'] ) {
 		wp_enqueue_script( 'tmt-fx', TMT_SHOP_URI . '/assets/js/fx.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
@@ -164,7 +176,7 @@ add_action(
 			array(
 				'name'          => 'Chân trang: ô nhận tin',
 				'id'            => 'footer-newsletter',
-				'description'   => 'Bật "Ô nhận tin" ở Tùy biến → Chân trang, rồi thả widget form nhận email vào đây.',
+				'description'   => 'Chỉ dùng khi không cài plugin TMT Shop Tools (plugin đã có ô nhận tin sẵn). Bật "Ô nhận tin" ở Tùy biến → Chân trang, rồi thả widget form nhận email vào đây.',
 				'before_widget' => '<div id="%1$s" class="sf-nl %2$s">',
 				'after_widget'  => '</div>',
 				'before_title'  => '<span class="visually-hidden">',

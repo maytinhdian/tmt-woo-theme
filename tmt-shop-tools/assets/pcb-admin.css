@@ -1,0 +1,49 @@
+/* WooCommerce → Lên cấu hình (port app _pc-builder.scss, QĐ-087): lưới thẻ khe, 2 cột trên điện thoại; bảng tích danh mục. */
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; max-width: 1100px; margin: 12px 0 20px; }
+@media (max-width: 600px) { .slot-grid { grid-template-columns: 1fr 1fr; } }
+.slot-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; }
+.slot-card-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #1d2327; min-width: 0; }
+.slot-card-head > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-card-head em { color: #d63638; font-style: normal; }
+.slot-card-head small { flex-shrink: 0; font-weight: 400; color: #787c82; }
+.slot-card-head .material-icons-round { font-size: 18px; color: #2271b1; }
+.slot-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.slot-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 2px 2px 2px 8px; border-radius: 4px; background: #eef3fd; color: #2271b1; font-size: 12px; font-weight: 600; }
+.slot-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-chip.is-new { box-shadow: 0 0 0 1px #fff, 0 0 0 2px #2271b1; }
+.slot-chip-x { flex-shrink: 0; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 16px; line-height: 1; opacity: .7; cursor: pointer; }
+.slot-chip-x:hover { opacity: 1; background: #dbe6fb; }
+.slot-add { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 32px; margin-top: auto; border: 1px dashed #a7aaad; border-radius: 6px; background: none; color: #2271b1; font-size: 12px; font-weight: 600; cursor: pointer; }
+.slot-add .material-icons-round { font-size: 16px; }
+.slot-add:hover, .slot-add[aria-expanded="true"] { border-color: #2271b1; background: #eef3fd; }
+
+.slot-menu-back { position: fixed; inset: 0; z-index: 99998; background: transparent; }
+.slot-menu { position: fixed; z-index: 99999; display: flex; flex-direction: column; max-height: 460px; padding: 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18); box-sizing: border-box; }
+.slot-menu[hidden], .slot-menu-back[hidden] { display: none; }
+.slot-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: #1d2327; }
+.slot-menu-x { width: 36px; height: 36px; margin: -6px -6px -6px 0; border: 0; border-radius: 6px; background: none; color: #787c82; font-size: 22px; cursor: pointer; }
+.slot-menu-x:hover { background: #f0f0f1; }
+.slot-menu-q { width: 100%; margin-top: 8px; }
+.slot-menu-hint { margin: 6px 0; font-size: 12px; color: #787c82; }
+.slot-menu-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; }
+.slot-cat { display: flex; align-items: center; gap: 8px; min-height: 40px; padding-left: calc(var(--depth, 0) * 20px); border-top: 1px solid #f0f0f1; cursor: pointer; }
+.slot-cat > span { flex: 1; min-width: 0; }
+.slot-used { flex-shrink: 0; font-size: 11px; color: #787c82; }
+.slot-menu-foot { display: flex; gap: 8px; }
+.slot-menu-foot .button-primary { flex: 1; }
+
+/* Điện thoại: bảng trượt từ đáy, nền mờ. */
+.slot-menu.is-sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 85vh; border-radius: 12px 12px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.slot-menu.is-sheet .slot-cat { min-height: 44px; }
+@media (max-width: 782px) { .slot-menu-back { background: rgba(0, 0, 0, .35); } }
+
+/* Nút Lưu: điện thoại dính đáy. */
+.slot-save { margin: 16px 0 24px; }
+@media (max-width: 782px) {
+	.slot-save { position: sticky; bottom: 0; z-index: 5; margin: 16px -10px 24px; padding: 10px; background: #fff; border-top: 1px solid #dcdcde; box-shadow: 0 -6px 18px rgba(0, 0, 0, .06); }
+	.slot-save .button { width: 100%; }
+}
+/* Điện thoại: bảng Phụ kiện thêm / Thông số cuộn ngang trong khung, không làm cả trang tràn (bảng trượt cần khung nhìn đúng). */
+@media (max-width: 782px) {
+	.tmt-pcb-wrap table.widefat { display: block; max-width: 100%; overflow-x: auto; }
+}

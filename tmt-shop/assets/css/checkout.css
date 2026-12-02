@@ -349,3 +349,8 @@ form.sfc.checkout .form-row.sfc-wcf .woocommerce-input-wrapper input.input-text 
 .sfc-gift-pick a { border: 1px solid #DCE2EC; border-radius: 4px; padding: .1rem .5rem; color: #344767; text-decoration: none; }
 .sfc-gift-pick a:hover { border-color: var(--sf-blue); color: var(--sf-blue); }
 .sfc-gift-pick a.on { border-color: #2E7D32; background: #E8F5E9; color: #2E7D32; font-weight: 600; }
+
+/* Giỏ cập nhật tại chỗ: vùng bọc không tạo hộp riêng; vùng đang gửi mờ đi, không bấm được. */
+.sfc-part{display:contents}
+[data-sfc-part].is-busy>*,[data-sfc-part].is-busy{opacity:.55;pointer-events:none;transition:opacity .15s}
+.sfc-part.is-busy>*{opacity:.55}

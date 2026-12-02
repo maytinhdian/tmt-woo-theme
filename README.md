@@ -28,6 +28,7 @@ Theme WordPress cho web bán hàng máy tính, linh kiện, camera: giao diện 
 | Sản phẩm chưa có giá | Để trống giá: web hiện "Liên hệ báo giá" và nút "Hỏi giá" qua Zalo. |
 | Trang chủ | Tùy biến → TMT Shop → Trang chủ: bật/tắt, đổi thứ tự section, ảnh slider, banner, khuyến mãi đếm ngược. |
 | Bộ lọc danh sách | Tùy biến → Trang danh sách: thanh ngang, cột trái hoặc cột phải. |
+| Tắt giỏ hàng (chưa đăng ký Bộ Công Thương) | Tùy biến → Giỏ hàng & thanh toán → tick **Tắt giỏ hàng, chỉ nhận yêu cầu báo giá**: giá vẫn hiện, nút mua thành **Yêu cầu báo giá** (khách để lại tên + SĐT, chọn loại nếu có, vào **Yêu cầu khách**) + Zalo; bỏ nút giỏ đầu trang, trang giỏ / thanh toán về trang chủ, link thêm vào giỏ bị chặn; Lên cấu hình thành **Gửi cấu hình để báo giá** (mã CH). Bỏ tick là bán lại bình thường. |
 | Trang giỏ hàng, thanh toán | Kích hoạt theme là tự chuyển 2 trang này sang dạng của theme. Nếu WooCommerce tạo lại trang kiểu khối, bảng tin hiện nút "Đổi sang giao diện theme". |
 | Phí giao, nhận tại tiệm, miễn phí giao | WooCommerce → Cài đặt → Giao hàng: thêm vùng "Việt Nam" với "Phí cố định" (Giao tận nơi), "Nhận tại cửa hàng" và "Miễn phí giao hàng" (đặt số tiền tối thiểu: web tự hiện thanh "Mua thêm x để được giao miễn phí"). |
 | Mã QR chuyển khoản | WooCommerce → Cài đặt → Thanh toán → Chuyển khoản ngân hàng: bật và nhập tài khoản (tài khoản đầu tiên được dùng). Ngân hàng nhận ra theo tên; không nhận ra thì chọn ở Tùy biến → Giỏ hàng & thanh toán. Mã QR có sẵn số tiền + nội dung "DH số đơn", hiện ở trang cảm ơn, trang đơn hàng và trang Tra đơn hàng. |
@@ -41,13 +42,14 @@ Theme WordPress cho web bán hàng máy tính, linh kiện, camera: giao diện 
 - Section **Quy trình sửa máy** (cần plugin TMT Shop Tools): 4 bước + 3 ô phí, dẫn sang trang `/sua-may/`.
 - **Bảo hành theo nhóm hàng**: Sản phẩm → Danh mục → sửa nhóm → ô **Bảo hành (tháng)**; nhóm con chưa đặt thì lấy nhóm cha. Sản phẩm khác nhóm thì nhập riêng ở tab Chung, hoặc tick nhiều sản phẩm → **Chỉnh sửa hàng loạt → Bảo hành** (đặt số tháng / theo nhóm hàng).
 - Danh sách sản phẩm: bộ lọc theo hãng, giá, còn hàng, mọi thuộc tính; sắp xếp; trang lọc không cho Google lập chỉ mục.
-- Thẻ sản phẩm: nhãn thông số trên ảnh, vài dòng thông số, % giảm, "N loại", nút Thêm vào giỏ (AJAX), Hỏi giá, Zalo.
-- Trang chi tiết: bộ ảnh vuốt + phóng to + toàn màn hình, chọn loại bằng nút, Mua ngay, ưu đãi, bảng thông số, sản phẩm cùng loại, thanh mua dính đáy trên điện thoại.
+- Ô tìm đầu trang gợi ý ngay khi gõ (nhóm hàng + sản phẩm bán chạy có ảnh, giá), tìm không dấu và theo mã SKU ("o cung" ra "Ổ cứng").
+- Thẻ sản phẩm theo mẫu Figma: hãng · nhóm + nhãn Còn hàng / Tạm hết, ảnh, tóm tắt thông số, "Loại: 8 · 16 · 24", nút Thêm vào giỏ (AJAX) hoặc Chọn loại + nút ⌄ xổ các loại, nút Zalo.
+- Trang chi tiết theo mẫu Figma: khung ảnh nền xanh + dải ảnh nhỏ, 3 ô thông số chính, khung giá + tồn + bảo hành, số lượng, Mua ngay | Hỏi giá, Thêm vào giỏ, dải cam kết, tab Mô tả (kèm Thông số nổi bật) / Giới thiệu / Thông số / Đánh giá / Cùng loại, thanh mua dính đáy trên điện thoại.
 - Chân trang, nút liên hệ nổi (Hotline, Zalo, Messenger), banner dọc hai bên, hiệu ứng thẻ và con trỏ chuột.
 - Hiệu ứng (Tùy biến → Hiệu ứng): nút **Thêm vào giỏ** xe đẩy đón túi (túi bay lên giỏ đầu trang, thêm không tải lại trang), **chữ cạnh logo** 6 kiểu (ánh kim, gõ chữ, phát sáng, hiện từng chữ, đổi câu, lật chữ), **máy bay giấy** ở nút Đăng ký nhận tin.
 - Ô **Nhận tin khuyến mãi** ở chân trang có sẵn (cần plugin TMT Shop Tools): email lưu ở **WooCommerce → Email nhận tin**, nút tải CSV mở bằng Excel.
 - Trang bài viết, trang tĩnh, tìm kiếm, 404.
-- Giỏ hàng + thanh toán trên một trang: sửa số lượng, mã giảm giá, mua kèm, chọn giao tận nơi / nhận tại tiệm, thanh tổng xanh đậm, thanh đặt hàng dính đáy trên điện thoại. Chỉ hỏi họ tên, số điện thoại, email (không bắt buộc), địa chỉ.
+- Giỏ hàng + thanh toán trên một trang (sửa số lượng, xóa, mã giảm giá cập nhật tại chỗ, không mất chữ khách đang gõ): sửa số lượng, mã giảm giá, mua kèm, chọn giao tận nơi / nhận tại tiệm, thanh tổng xanh đậm, thanh đặt hàng dính đáy trên điện thoại. Chỉ hỏi họ tên, số điện thoại, email (không bắt buộc), địa chỉ.
 - Mã QR chuyển khoản (VietQR, tạo ngay trên máy chủ, không gọi dịch vụ ngoài), nút chép số tài khoản / số tiền / nội dung.
 - Tra đơn hàng bằng số đơn + số điện thoại.
 - Banner khuyến mãi trang chi tiết sản phẩm.
@@ -85,7 +87,7 @@ Trang Bài viết (Cài đặt → Đọc → "Trang bài viết", nên đặt t
 
 - Menu **Giải pháp** (`/giai-phap/`) và **Phần mềm** (`/phan-mem/`): mỗi trang là một trang giới thiệu kiểu landing (đầu trang xanh + ảnh, dải cam kết, "Lắp cho đâu?" hoặc tính năng, gói giá chia tab, các bước, ảnh giới thiệu, thiết bị đang bán theo danh mục, hỏi đáp, form cuối trang). Sửa mọi chữ trong khung **Nội dung trang**, phần nào để trống thì tự ẩn. Ảnh đầu trang = "Ảnh đầu trang" bên phải. Thứ tự trong danh sách = ô "Thứ tự".
 - Sản phẩm **chưa nhập giá bán** có nút **Yêu cầu báo giá** (trang sản phẩm và thẻ sản phẩm). Sản phẩm có giá luôn vào giỏ, kể cả tạm hết.
-- Form báo giá, **Đặt lịch khảo sát** (Giải pháp), **Đăng ký dùng thử** (Phần mềm), **Gửi yêu cầu sửa máy** vào menu **Yêu cầu khách** với mã YC/KS/DT/SM + tháng (vd. `YC2611-0001`), có tình trạng Mới → Đang liên hệ → Đã báo giá → Đã chốt / Không thành, và gửi email cho tiệm (đổi email ở **Yêu cầu khách → Cài đặt**). Chống spam bằng ô bẫy và giới hạn 5 lần / 10 phút mỗi máy.
+- Form báo giá, **Đặt lịch khảo sát** (Giải pháp), **Đăng ký dùng thử** (Phần mềm), **Gửi yêu cầu sửa máy** vào menu **Yêu cầu khách** với mã YC/KS/DT/SM/CH (CH = cấu hình gửi báo giá khi tắt giỏ hàng) + tháng (vd. `YC2611-0001`), có tình trạng Mới → Đang liên hệ → Đã báo giá → Đã chốt / Không thành, và gửi email cho tiệm (đổi email ở **Yêu cầu khách → Cài đặt**). Chống spam bằng ô bẫy và giới hạn 5 lần / 10 phút mỗi máy.
 
 ## Sửa máy (trong plugin TMT Shop Tools)
 

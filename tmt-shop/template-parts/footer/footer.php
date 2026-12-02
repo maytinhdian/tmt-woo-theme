@@ -78,7 +78,9 @@ $tmt_menu     = function ( $location, $fallback ) {
 			$support = array();
 			if ( function_exists( 'wc_get_page_permalink' ) ) {
 				$support['Tài khoản, đơn hàng'] = wc_get_page_permalink( 'myaccount' );
-				$support['Giỏ hàng']           = wc_get_cart_url();
+				if ( ! tmt_cart_off() ) {
+					$support['Giỏ hàng'] = wc_get_cart_url();
+				}
 			}
 			if ( get_option( 'page_for_posts' ) ) {
 				$support[ get_the_title( get_option( 'page_for_posts' ) ) ] = get_permalink( get_option( 'page_for_posts' ) );

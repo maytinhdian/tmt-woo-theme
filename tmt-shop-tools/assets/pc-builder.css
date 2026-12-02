@@ -91,6 +91,14 @@ a.pcb-name:hover { color: var(--pcb-blue); }
 .pcb .pcb-cta { width: 100%; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1rem; margin-bottom: .5rem; text-align: center; text-decoration: none; cursor: pointer; font-family: inherit; font-size: 1rem; }
 .pcb .pcb-cta:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .pcb-blocked { font-size: .75rem; color: #d32f2f; text-align: center; margin: -.2rem 0 .5rem !important; }
+.pcb-quote-f { display: grid; gap: .3rem; margin-bottom: .5rem; }
+.pcb-quote-f[hidden] { display: none; }
+.pcb-quote-f label { font-size: .8125rem; font-weight: 600; color: var(--sf-navy, #1a2b4c); margin-top: .3rem; }
+.pcb-quote-f label span { font-weight: 400; color: #8392ab; }
+.pcb-quote-f input, .pcb-quote-f textarea { width: 100%; min-height: 40px; border: 1px solid #cfd6e2; border-radius: .5rem; padding: .4rem .6rem; font: inherit; font-size: 16px; }
+.pcb-quote-f .pcb-cta { margin-top: .5rem; }
+.pcb-sent { display: flex; gap: .4rem; align-items: flex-start; font-size: .8125rem; color: #1e7a46; background: #e8f6ee; border-radius: .5rem; padding: .6rem .75rem; margin-bottom: .6rem !important; }
+.pcb-sent i { font-size: 1.1rem; }
 .pcb-hint { font-size: .75rem; color: #8392ab; text-align: center; margin-bottom: .5rem !important; }
 .pcb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; margin-top: .6rem; font-size: .875rem; }
 .pcb-links a { display: inline-flex; align-items: center; gap: .25rem; color: var(--pcb-text); text-decoration: none; }

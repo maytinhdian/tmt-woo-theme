@@ -33,10 +33,12 @@ $tmt_fx = tmt_effects();
 					<?php echo tmt_icon( 'account_circle' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<span class="d-none d-lg-inline"><?php echo is_user_logged_in() ? esc_html( wp_get_current_user()->display_name ) : 'Đăng nhập'; ?></span>
 				</a>
+				<?php if ( ! tmt_cart_off() ) : // Tắt giỏ hàng (Tùy biến → Giỏ hàng & thanh toán): bỏ nút giỏ. ?>
 				<a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="sf-head-link sf-cart-link" aria-label="Giỏ hàng" data-sf-cart-link>
 					<?php echo tmt_icon( 'shopping_cart' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<?php tmt_cart_count_badge(); ?>
 				</a>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>

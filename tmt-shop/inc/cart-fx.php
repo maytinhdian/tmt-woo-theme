@@ -30,7 +30,7 @@ function tmt_cart_fx() {
 	$ms    = array( 'fast' => 1400, 'normal' => 2000, 'slow' => 2600 );
 	$speed = isset( $ms[ tmt_opt( 'effects.cart_speed' ) ] ) ? tmt_opt( 'effects.cart_speed' ) : 'normal';
 	$on    = 'none' !== $fx;
-	return array(
+	return apply_filters( 'tmt_cart_fx', array(
 		'fx'      => $fx,
 		'on'      => $on,
 		'look'    => 'dark' === tmt_opt( 'effects.cart_look' ) ? 'dark' : 'theme',
@@ -38,7 +38,7 @@ function tmt_cart_fx() {
 		'card'    => $on && 'product' !== $where,
 		'ms'      => $ms[ $speed ],
 		'count'   => $on && 'card' !== $where && (bool) tmt_opt( 'effects.cart_count' ),
-	);
+	) );
 }
 
 /** Ruột nút (chữ + xe + túi). $label: chữ trên nút; nút nhỏ ở thẻ rút thành "Vào giỏ" khi hẹp. */

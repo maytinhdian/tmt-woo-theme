@@ -211,6 +211,14 @@
 			msg.className = 'err'; msg.textContent = err.message;
 		}
 	});
+	// Giỏ hàng tắt: nút mở ô tên + SĐT, mã cấu hình gửi kèm (máy chủ lưu thành Yêu cầu khách mã CH).
+	const qt = document.querySelector('[data-quote-toggle]');
+	if (qt) qt.addEventListener('click', () => {
+		const f = document.querySelector('.pcb-quote-f');
+		f.hidden = false;
+		qt.hidden = true;
+		f.querySelector('input[name="name"]').focus();
+	});
 	$('pcb-cart-form').addEventListener('submit', e => {
 		if (!S.checked || (S.res && S.res.blocks.length)) { e.preventDefault(); return; }
 		e.target.elements.code.value = code();

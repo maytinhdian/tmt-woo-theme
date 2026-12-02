@@ -56,7 +56,7 @@ $vline   = '';
 if ( $variable ) {
 	foreach ( $product->get_children() as $vid ) {
 		$v = wc_get_product( $vid );
-		if ( $v && $v->is_purchasable() && 'publish' === $v->get_status() ) {
+		if ( $v && 'publish' === $v->get_status() && ( $cart_off ? '' !== $v->get_price() : $v->is_purchasable() ) ) { // Tắt giỏ: vẫn liệt kê loại có giá.
 			$members[] = array( 'label' => wc_get_formatted_variation( $v, true, false, false ), 'url' => $v->get_permalink() );
 		}
 	}

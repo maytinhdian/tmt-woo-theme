@@ -176,6 +176,10 @@ add_action(
 			return;
 		}
 		$back = wp_get_referer() ? wp_get_referer() : tmt_pcb_url();
+		if ( function_exists( 'tmt_cart_off' ) && tmt_cart_off() ) { // Giỏ hàng đang tắt: chỉ gửi báo giá.
+			wp_safe_redirect( $back );
+			exit;
+		}
 		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['_wpnonce'] ), 'tmt_pcb_cart' ) ) {
 			wc_add_notice( 'Phiên làm việc đã hết hạn, bấm Thêm cả bộ vào giỏ lại.', 'error' );
 			wp_safe_redirect( $back );

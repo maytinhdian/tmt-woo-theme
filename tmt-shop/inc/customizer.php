@@ -242,6 +242,7 @@ function tmt_customizer_sections() {
 			'title'  => 'Giỏ hàng & thanh toán',
 			'desc'   => 'Tài khoản nhận tiền nhập ở WooCommerce → Cài đặt → Thanh toán → Chuyển khoản ngân hàng. Phí giao, nhận tại tiệm, miễn phí giao từ x đồng: WooCommerce → Cài đặt → Giao hàng.',
 			'fields' => array(
+				array( 'checkout.cart_off', 'checkbox', 'Tắt giỏ hàng, chỉ nhận yêu cầu báo giá', array( 'desc' => 'Dùng khi web chưa thông báo / đăng ký với Bộ Công Thương. Giá vẫn hiện; nút mua thành "Yêu cầu báo giá" (xem ở Yêu cầu khách) cùng Zalo, Gọi; trang giỏ hàng và thanh toán chuyển về trang chủ; Lên cấu hình thành "Gửi cấu hình để báo giá".' ) ),
 				array( 'checkout.note', 'textarea', 'Ghi chú dưới nút Đặt hàng' ),
 				array( 'payment.bank_bin', 'select', 'Ngân hàng nhận (cho mã QR)', array( 'choices' => array( '' => 'Tự nhận theo tên ngân hàng đã nhập' ) + array_map( function ( $b ) { return $b[0]; }, tmt_vietqr_banks() ) ) ),
 				array( 'payment.qr_prefix', 'text', 'Chữ đầu nội dung chuyển khoản (vd. DH → "DH 1024")' ),

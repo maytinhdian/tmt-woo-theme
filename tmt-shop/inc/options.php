@@ -114,6 +114,7 @@ function tmt_defaults() {
 		'product.intro_style'  => 'full',
 		'product.intro_nav'    => true,
 		'product.intro_accent' => 'blue',
+		'checkout.cart_off'    => false,
 		'checkout.note'        => 'Tiệm gọi xác nhận đơn trong giờ làm việc trước khi giao.',
 		'payment.bank_bin'     => '',
 		'payment.qr_prefix'    => 'DH',

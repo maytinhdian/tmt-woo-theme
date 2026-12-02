@@ -112,7 +112,14 @@ add_action(
 		global $product;
 		// formaction mang cờ tmt_buy_now; sản phẩm thường cần thêm add-to-cart (nút Thêm vào giỏ giữ field này nhưng không được bấm).
 		$name = $product && ! $product->is_type( 'variable' ) && ! $product->is_type( 'grouped' ) ? ' name="add-to-cart" value="' . (int) $product->get_id() . '"' : '';
-		echo '<button type="submit"' . $name . ' formaction="' . esc_url( add_query_arg( 'tmt_buy_now', '1', get_permalink() ) ) . '" class="sf-btn blue sf-buy-now">Mua ngay</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		$cart = '<span class="sf-product-icon" aria-hidden="true"><img src="' . esc_url( TMT_SHOP_URI . '/assets/img/product/cart.svg' ) . '" alt=""></span>';
+		echo '<button type="submit"' . $name . ' formaction="' . esc_url( add_query_arg( 'tmt_buy_now', '1', get_permalink() ) ) . '" class="sf-btn sf-buy-now">' . $cart . 'Mua ngay</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		// Mẫu Figma: "Hỏi giá" qua Zalo cạnh Mua ngay (Tùy biến → Trang sản phẩm → Nút Zalo).
+		$zalo = tmt_opt( 'product.show_zalo' ) ? tmt_zalo_url() : null;
+		if ( $zalo ) {
+			$chat = '<span class="sf-product-icon" aria-hidden="true"><img src="' . esc_url( TMT_SHOP_URI . '/assets/img/product/chat.svg' ) . '" alt=""></span>';
+			echo '<a href="' . esc_url( $zalo ) . '" target="_blank" rel="noopener" class="sf-inquire">' . $chat . 'Hỏi giá</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 	}
 );
 add_filter(

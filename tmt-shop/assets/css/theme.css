@@ -427,7 +427,8 @@
     .sf-product-page .sf-quote { margin: 18px 0 12px; }
     .sf-product-page .sf-quote .sf-btn { height: 54px; border-radius: 8px; font-size: 15px; font-weight: 600; width: 100%; }
     .sf-quote-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 12px; }
-    .sf-product-page .sf-quote-actions .sf-quote { min-width: 0; margin: 0; }
+    .sf-product-page .sf-quote-actions .sf-quote, .sf-product-page .sf-quote-actions .tmt-quote { min-width: 0; margin: 0; }
+    .sf-quote-actions .tmt-quote .sf-btn { height: 54px; border-radius: 8px; font-size: 15px; font-weight: 600; }
     .sf-quote-actions > .sf-zalo { height: 54px; font-size: 15px; line-height: 18px; }
     .sf-quote-actions:not(:has(> .sf-zalo)) { grid-template-columns: minmax(0, 1fr); }
     /* Dải cam kết toàn ngang */

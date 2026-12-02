@@ -88,6 +88,9 @@ function tmt_enqueue() {
 	if ( tmt_opt( 'footer.newsletter' ) && tmt_opt( 'effects.nl_plane' ) && function_exists( 'tmt_nl_action' ) ) {
 		wp_enqueue_script( 'tmt-newsletter', TMT_SHOP_URI . '/assets/js/newsletter.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
+	if ( tmt_opt( 'header.show_search' ) && function_exists( 'tmt_suggest_html' ) ) {
+		wp_enqueue_script( 'tmt-search', TMT_SHOP_URI . '/assets/js/search.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 	if ( tmt_effects()['js'] ) {
 		wp_enqueue_script( 'tmt-fx', TMT_SHOP_URI . '/assets/js/fx.js', array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
